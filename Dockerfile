@@ -2,7 +2,7 @@
 # GCE Soft Training App - container image (multi-stage: build with the SDK, run with the small runtime image)
 
 # ---------- Stage 1: build ----------
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY TrainingApp/TrainingApp.csproj TrainingApp/
 RUN dotnet restore TrainingApp/TrainingApp.csproj
