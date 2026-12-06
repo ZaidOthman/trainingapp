@@ -2,7 +2,7 @@
 # EXPERIMENT for NOS P10 (efficiency): the same app on the smaller "chiseled" runtime image
 # (no shell, no package manager). Compare sizes with: scripts/compare_image_sizes.sh
 # It has no bash, so there is no HEALTHCHECK here - use /health/live from outside instead.
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY TrainingApp/TrainingApp.csproj TrainingApp/
 RUN dotnet restore TrainingApp/TrainingApp.csproj
