@@ -1,0 +1,28 @@
+@model IReadOnlyList<SidebarItem>
+@{
+    string? currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        GCE Soft
+        <span>Training app</span>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main menu">
+        @foreach (var item in Model)
+        {
+            bool isActive = string.Equals(item.ControllerName, currentController, StringComparison.OrdinalIgnoreCase);
+            <a class="sidebar-link @(isActive ? "active" : "")"
+               asp-controller="@item.ControllerName"
+               asp-action="@item.ActionName">@item.Title</a>
+        }
+    </nav>
+
+    <div class="sidebar-user">
+        @User.Identity?.Name
+        <small>@User.FindFirstValue(ClaimTypes.Role)</small>
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="btn btn-sm btn-outline-light w-100 mt-2">Sign out</button>
+        </form>
+    </div>
+</aside>

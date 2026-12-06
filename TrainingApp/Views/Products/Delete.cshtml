@@ -1,0 +1,18 @@
+@model ProductModel
+@{
+    ViewData["Title"] = "Delete product";
+}
+<h1 class="page-title">Delete product</h1>
+<p class="page-sub">This cannot be undone.</p>
+<div class="panel" style="max-width: 560px;">
+    <dl class="row mb-3">
+        <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.ProductName</dd>
+        <dt class="col-sm-4">Category</dt><dd class="col-sm-8">@Model.CategoryName</dd>
+        <dt class="col-sm-4">Price</dt><dd class="col-sm-8">@Model.Price.ToString("N2")</dd>
+        <dt class="col-sm-4">Quantity</dt><dd class="col-sm-8">@Model.Quantity</dd>
+    </dl>
+    <form asp-action="Delete" asp-route-id="@Model.ProductID" method="post">
+        <button type="submit" class="btn btn-danger">Delete product</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>

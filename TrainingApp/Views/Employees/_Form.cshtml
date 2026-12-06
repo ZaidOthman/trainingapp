@@ -1,0 +1,35 @@
+@model EmployeeModel
+<form method="post">
+    <input type="hidden" asp-for="EmployeeID" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-6 mb-3">
+            <label asp-for="GenderID" class="form-label"></label>
+            <select asp-for="GenderID" asp-items="(SelectList)ViewBag.Genders" class="form-select">
+                <option value="0">Select a gender</option>
+            </select>
+            <span asp-validation-for="GenderID" class="text-danger small"></span>
+        </div>
+        <div class="col-6 mb-3">
+            <label asp-for="HireDate" class="form-label"></label>
+            <input asp-for="HireDate" type="date" class="form-control" />
+            <span asp-validation-for="HireDate" class="text-danger small"></span>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save employee</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

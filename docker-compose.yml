@@ -1,0 +1,49 @@
+# GCE Soft Training App - app + SQL Server, started with ONE command:
+#   ./scripts/setup_env.sh        (once: creates .env with a random database password)
+#   docker compose up -d --build
+# Open http://localhost:5081
+name: trainingapp
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Run ./scripts/setup_env.sh first}
+    # No "ports:" on purpose - only the app container can reach the database.
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: 2.0
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: trainingapp:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Logging__Format: json
+      ConnectionStrings__TrainingDb: "Server=db,1433;Database=TrainingDB_Compose;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Min Pool Size=5;Max Pool Size=50;"
+    ports:
+      - "5081:8080"
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  sqldata:

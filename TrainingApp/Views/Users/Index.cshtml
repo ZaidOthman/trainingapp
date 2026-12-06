@@ -1,0 +1,43 @@
+@model List<UserModel>
+@{
+    ViewData["Title"] = "Users";
+}
+<div class="d-flex justify-content-between align-items-start">
+    <div>
+        <h1 class="page-title">Users</h1>
+        <p class="page-sub">People who can sign in, and the role that decides what they can open.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Add user</a>
+</div>
+
+<div class="panel">
+@if (Model.Count == 0)
+{
+    <p class="mb-0">There are no users yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Username</td>
+                    <td>@item.Email</td>
+                    <td>@item.RoleName</td>
+                    <td>@(item.IsActive ? "Active" : "Disabled")</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.UserID" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.UserID" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+</div>

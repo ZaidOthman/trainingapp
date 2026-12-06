@@ -1,0 +1,43 @@
+@model List<EmployeeModel>
+@{
+    ViewData["Title"] = "Employees";
+}
+<div class="d-flex justify-content-between align-items-start">
+    <div>
+        <h1 class="page-title">Employees</h1>
+        <p class="page-sub">@Model.Count employee(s) on record.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Add employee</a>
+</div>
+
+<div class="panel">
+@if (Model.Count == 0)
+{
+    <p class="mb-0">There are no employees yet. Use "Add employee" to create the first one.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr><th>Name</th><th>Email</th><th>Gender</th><th>Hire date</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FullName</td>
+                    <td>@item.Email</td>
+                    <td>@item.GenderName</td>
+                    <td>@item.HireDate.ToString("yyyy-MM-dd")</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.EmployeeID" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.EmployeeID" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+</div>

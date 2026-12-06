@@ -1,0 +1,38 @@
+@model DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1 class="page-title">Dashboard</h1>
+<p class="page-sub">Signed in as @User.Identity?.Name (@User.FindFirstValue(ClaimTypes.Role)). These numbers are read live from the database.</p>
+
+<div class="row g-3">
+    <div class="col-6 col-lg-3">
+        <div class="stat">
+            <div class="stat-value">@Model.ProductCount</div>
+            <div class="stat-label">Products</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat">
+            <div class="stat-value">@Model.EmployeeCount</div>
+            <div class="stat-label">Employees</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat">
+            <div class="stat-value">@Model.UserCount</div>
+            <div class="stat-label">Users</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat @(Model.LowStockCount > 0 ? "stat-warn" : "")">
+            <div class="stat-value">@Model.LowStockCount</div>
+            <div class="stat-label">Products low in stock (under @AppConstants.LowStockThreshold)</div>
+        </div>
+    </div>
+</div>
+
+<div class="panel mt-3">
+    <div class="stat-label">Total inventory value (price x quantity)</div>
+    <div class="stat-value">@Model.InventoryValue.ToString("N2")</div>
+</div>

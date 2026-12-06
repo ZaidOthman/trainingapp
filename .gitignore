@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.log
+.env
+TestResults/
+coverage/
+TrainingApp/appsettings.Development.json
+docs/evidence/*
+!docs/evidence/.gitkeep

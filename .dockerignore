@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.git/
+.github/
+TestResults/
+TrainingApp.Tests/
+docs/
+scripts/
+.env
+**/appsettings.Development.json
+*.md

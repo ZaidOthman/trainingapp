@@ -1,0 +1,38 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GCE Soft Training App - operational API",
+    "version": "1.1.0",
+    "description": "Endpoints used by Docker, monitoring and the on-call engineer. They need no sign-in and return JSON. The web pages (MVC) are described in docs/USER_GUIDE.md."
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "summary": "Liveness - is the process running?",
+        "description": "Used by the Docker HEALTHCHECK. Does not touch the database.",
+        "responses": {
+          "200": { "description": "The process is running. Body: {\"status\":\"live\"}" }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Readiness - can the app reach its database?",
+        "description": "Tries to open a database connection with a 3 second timeout.",
+        "responses": {
+          "200": { "description": "Database reachable. Body: {\"status\":\"ready\",\"database\":\"up\"}" },
+          "503": { "description": "Database not reachable. Body: {\"status\":\"not ready\",\"database\":\"down\"}" }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Service level indicators since the app started",
+        "description": "Returns totalRequests, serverErrors, availabilityPercent, p95LatencyMs, sampleCount and the SLO targets with availabilityMet / latencyMet.",
+        "responses": {
+          "200": { "description": "JSON object with the numbers above." }
+        }
+      }
+    }
+  }
+}
