@@ -55,7 +55,7 @@ jobs:
       - name: Policy check (Dockerfile and docker-compose rules)
         run: python3 scripts/policy_check.py
       - name: Lint the Dockerfile
-        uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@v3.5.0
         with:
           dockerfile: Dockerfile
           failure-threshold: error
